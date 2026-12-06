@@ -145,6 +145,7 @@
       };
       panel.querySelectorAll("[data-place]").forEach(b => b.onclick = () => {
         state.lastLocation = b.dataset.place; save();
+        if (typeof hooks.onVisitPlace === "function") hooks.onVisitPlace(b.dataset.place);
         const place = LOCATIONS.find(x => x.id === b.dataset.place);
         playCutscene([["Narrator", "Welcome to " + place.name + "!"], ["Narrator", "Available activities: " + place.activities.join(", ") + "."]]);
         render();
