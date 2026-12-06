@@ -141,7 +141,9 @@
         short: info.height <= 30,
       };
       // taller Miis (by their Mii height setting) are a little bigger
-      const s = (0.9 + clamp(info.height, 0, 127) / 127 * 0.2) * 1.3;
+      const ageStage = Number.isInteger(this.record.familyStageIndex) ? this.record.familyStageIndex : 4;
+      const ageScale = [0.5, 0.64, 0.78, 0.91, 1][Math.max(0, Math.min(4, ageStage))];
+      const s = (0.9 + clamp(info.height, 0, 127) / 127 * 0.2) * 1.3 * ageScale;
       this.sizeScale = s;
       this.inst.holder.scale.setScalar(s);
       this.inst.holder.rotation.order = "YXZ"; // turn first, then tip over (for lying in bed)

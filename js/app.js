@@ -132,8 +132,45 @@
     infos.set(record.id, template.info);
     loaded.set(record.id, template);
     if (!record.name) record.name = template.info.name;
+    if (window.MiiFamilyExpansion) {
+      const familyData = { id: record.id, name: record.name, stageIndex: Number.isInteger(record.familyStageIndex) ? record.familyStageIndex : 4 };
+      if (record.look && Object.keys(record.look).length) familyData.traits = {
+        hair: record.look.hair, eyes: record.look.eyes, skin: record.look.skin
+      };
+      if (Array.isArray(record.familyParents)) familyData.parents = record.familyParents.slice();
+      window.MiiFamilyExpansion.registerMii(familyData);
+    }
     if (record.place !== viewedPlace() || town.isTravelling(record) || walkerOf(record.id)) { refreshAll(true); return null; }
     return hub.addWalker(record, template, lookFor(record, template), silent, opts);
+  }
+
+  // Keep the family registry connected to the actual saved Mii records.
+  if (window.MiiFamilyExpansion) {
+    window.MiiFamilyExpansion.setHooks({
+      onBabyCreated: async (baby) => {
+        try {
+          const child = randomMiiRecord(new Set(Array.from(records.values()).map(nameOf)));
+          child.id = baby.id;
+          child.name = baby.name;
+          child.familyStageIndex = 0;
+          child.familyParents = baby.parents.slice();
+          child.look = Object.assign({}, child.look, baby.traits || {});
+          await addRecord(child);
+          save(child);
+          refreshAll(true);
+        } catch (e) { console.warn("Couldn't add the new family member to the town", e); }
+      },
+      onVisitPlace: (placeId) => goToScene(placeId),
+      onStageChanged: (familyMii) => {
+        const record = records.get(familyMii.id);
+        if (!record) return;
+        record.familyStageIndex = familyMii.stageIndex;
+        const walker = walkerOf(record.id);
+        if (walker) walker.buildModel();
+        save(record);
+        refreshAll(true);
+      }
+    });
   }
 
   // ---------- places and residents (one drop-down in the top bar) ----------
@@ -393,6 +430,7 @@
     closeHomePanel();
     hub.clearAll();
     S.clearMiis();
+    if (window.MiiFamilyExpansion) window.MiiFamilyExpansion.clear();
     records.clear();
     portraits.clear();
     saveSettings();
