@@ -48,7 +48,8 @@
       };
     } catch (_) { return { miis: [], families: [], lastLocation: "hospital" }; }
   }
-  let state = read();\n  let hooks = {};
+  let state = read();
+  let hooks = {};
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (_) {} };
   const id = () => "family-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
   const escapeHTML = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -157,8 +158,10 @@
 
   root.MiiFamilyExpansion = {
     stages: STAGES.slice(), locations: LOCATIONS.map(x => Object.assign({}, x)),
-    registerMii, createBaby, growUp, playCutscene,\n    setHooks: (next) => { hooks = Object.assign({}, next || {}); },
-    clear: () => { state = { miis: [], families: [], lastLocation: "hospital" }; save(); },\n    getMiis: () => state.miis.map(x => Object.assign({}, x)),
+    registerMii, createBaby, growUp, playCutscene,
+    setHooks: (next) => { hooks = Object.assign({}, next || {}); },
+    clear: () => { state = { miis: [], families: [], lastLocation: "hospital" }; save(); },
+    getMiis: () => state.miis.map(x => Object.assign({}, x)),
     getState: () => JSON.parse(JSON.stringify(state)),
     mount
   };
