@@ -125,8 +125,7 @@
     return { group: root, background: 0xa9d2ed, fog: [0xa9d2ed, 110, 280], cameraTilt: 0.44, cameraMaxDistance: 39,
       bounds: { minX: -17, maxX: 17, minZ: -10.5, maxZ: 10.5 },
       obstacles: [
-        ...[-12,-4,4,12].map((x,i) => ({ x, z: -7, w: 6.5, d: 5.5 })),
-        { x: 0, z: -1.5, w: 37, d: 5.2 }
+        ...[-12,-4,4,12].map((x,i) => ({ x, z: -7, w: 6.5, d: 5.5 }))
       ],
       water: [], spots: [
         { x: -10, z: 4, emoji: "🏙️", activity: "exploring downtown", lines: ["Look at all these buildings!", "The city is bustling today."] },
