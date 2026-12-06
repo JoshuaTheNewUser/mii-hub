@@ -136,6 +136,32 @@
     return hub.addWalker(record, template, lookFor(record, template), silent, opts);
   }
 
+  // Keep the family registry connected to the actual saved Mii records.
+  if (window.MiiFamilyExpansion) {
+    window.MiiFamilyExpansion.setHooks({
+      onBabyCreated: async (baby) => {
+        try {
+          const child = randomMiiRecord(new Set(Array.from(records.values()).map(nameOf)));
+          child.id = baby.id;
+          child.name = baby.name;
+          child.familyStageIndex = 0;
+          child.familyParents = baby.parents.slice();
+          child.look = Object.assign({}, child.look, baby.traits || {});
+          await addRecord(child);
+          save(child);
+          refreshAll(true);
+        } catch (e) { console.warn("Couldn't add the new family member to the town", e); }
+      },
+      onStageChanged: (familyMii) => {
+        const record = records.get(familyMii.id);
+        if (!record) return;
+        record.familyStageIndex = familyMii.stageIndex;
+        save(record);
+        refreshAll(true);
+      }
+    });
+  }
+
   // ---------- places and residents (one drop-down in the top bar) ----------
   // Every place, with the Miis who are there right now under it, then the Miis at
   // home and on the way somewhere. Click a Mii to go to wherever it is.
