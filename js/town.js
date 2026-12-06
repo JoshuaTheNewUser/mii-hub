@@ -28,6 +28,9 @@
     { id: "cafe", name: "Café Street", icon: "☕" },
     { id: "school", name: "college", icon: "🎓" }, // (the id stays "school" so saved games still work)
     { id: "stage", name: "the concert stage", icon: "🎤" },
+    { id: "hospital", name: "the hospital", icon: "🏥" },
+    { id: "mall", name: "the mall", icon: "🛍️" },
+    { id: "city", name: "the city", icon: "🏙️" },
     { id: "home", name: "home", icon: "🏠" },
     { id: "away", name: "vacation", icon: "✈️" }, // away on vacation (see life.js): not a real place
   ];
@@ -51,6 +54,9 @@
       cafe: 0.4 + s * 0.7 + p.chatty / 100 * 0.6,   // chatty socialisers
       school: 0.3 + (1 - h) * 0.8 + k * 0.3,        // curious, studious (the college)
       stage: 0.3 + h * 0.7 + e * 0.5 + s * 0.3,     // performers
+      hospital: 0.4 + k * 0.8 + (1 - e) * 0.2,       // caring / calm visits
+      mall: 0.4 + s * 0.6 + p.chatty / 100 * 0.5 + h * 0.2, // social shoppers
+      city: 0.4 + e * 0.4 + s * 0.4 + h * 0.3,       // curious explorers
     };
   }
 
