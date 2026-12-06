@@ -165,6 +165,8 @@
         const record = records.get(familyMii.id);
         if (!record) return;
         record.familyStageIndex = familyMii.stageIndex;
+        const walker = walkerOf(record.id);
+        if (walker) walker.buildModel();
         save(record);
         refreshAll(true);
       }
@@ -428,6 +430,7 @@
     closeHomePanel();
     hub.clearAll();
     S.clearMiis();
+    if (window.MiiFamilyExpansion) window.MiiFamilyExpansion.clear();
     records.clear();
     portraits.clear();
     saveSettings();
