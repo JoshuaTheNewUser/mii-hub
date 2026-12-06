@@ -158,7 +158,7 @@
   root.MiiFamilyExpansion = {
     stages: STAGES.slice(), locations: LOCATIONS.map(x => Object.assign({}, x)),
     registerMii, createBaby, growUp, playCutscene,\n    setHooks: (next) => { hooks = Object.assign({}, next || {}); },
-    getMiis: () => state.miis.map(x => Object.assign({}, x)),
+    clear: () => { state = { miis: [], families: [], lastLocation: "hospital" }; save(); },\n    getMiis: () => state.miis.map(x => Object.assign({}, x)),
     getState: () => JSON.parse(JSON.stringify(state)),
     mount
   };
