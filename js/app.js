@@ -152,6 +152,7 @@
           refreshAll(true);
         } catch (e) { console.warn("Couldn't add the new family member to the town", e); }
       },
+      onVisitPlace: (placeId) => goToScene(placeId),
       onStageChanged: (familyMii) => {
         const record = records.get(familyMii.id);
         if (!record) return;
